@@ -2,7 +2,10 @@
 
 Static website for **consumertissuepaper.com** — an independent guide to
 consumer tissue (bath tissue, paper towels and facial tissue), with a
-brand/factory directory, a true-cost calculator, an FAQ assistant, and
+brand/factory directory, a true-cost calculator, a Technology Watch
+section (Papernet Dissolve Tech, Dry Tech, Double Layer Tech,
+HyTech Seas, FullOne/HighFast), a Shop section linking to Sofidel
+products on Amazon (plain links, no affiliate), an FAQ assistant, and
 information about acquiring the domain.
 
 ## Independent disclaimer
@@ -24,10 +27,15 @@ Domain inquiries: domain@consumertissuepaper.com
 - This folder is the GitHub Pages publishing root. No build step:
   plain HTML/CSS/JS, no Jekyll (`.nojekyll` is present on purpose).
 - `CNAME` contains the custom domain: `consumertissuepaper.com`.
-- `index.html` is self-contained — the five photographs are embedded as
-  base64 data URIs, so there are no binary image files to upload.
-  Social-share image is `assets/og.png` (1200×630 PNG, referenced by
-  og:image/twitter:image); `assets/og.svg` is kept as the source design.
+- `index.html` references five unique photographs as real files:
+  `assets/photo-1.jpg` … `assets/photo-5.jpg` (photo-2 is reused in
+  the guide and Shop sections). Hero image is preloaded; the rest are
+  lazy-loaded with width/height set. Social-share image is
+  `assets/og.png` (1200×630 PNG, referenced by
+  og:image/twitter:image); `assets/og.svg` is kept as the source
+  design. App icons: `assets/icon-192.png`, `assets/icon-512.png`,
+  `assets/apple-touch-icon.png`, plus `assets/site.webmanifest`.
+  Publish the whole `assets/` folder with the HTML.
 - `404.html` is the branded not-found page; `robots.txt` and
   `sitemap.xml` point at `https://consumertissuepaper.com/`.
 - To publish: push this folder's contents to the repository root (or a
@@ -68,3 +76,23 @@ Domain inquiries: domain@consumertissuepaper.com
   privacy notice. Mailbox copy updated (forwarding is live).
 - Calculator validation/clamping and verdict fixes; chat suggested
   prompts, Esc-to-close, acquisition links in answers.
+
+## Reverse-audit fix pass (2026-12-11)
+
+- Images extracted from base64 data URIs to `assets/photo-*.jpg`
+  (5 unique photos, deduplicated); HTML shrank from ~403 KB to
+  ~112 KB. Icons + web app manifest added.
+- Mobile menu (≤960px), short "Acquire" pill label (≤600px),
+  44px chat chips / footer links.
+- Semantics/a11y: h3 card titles, sections labelled by their
+  headings, focusable labelled table regions, chat live region for
+  bot replies only, debounced directory count, print colour fixes.
+- JS: per-feature error guards, form fetch timeout + honest
+  unknown-state copy, calculator clamp notes and stale-output
+  resets, token-AND directory search, improved chat routing
+  (price intent, shop-for-domain, calculator before locations).
+- Content-Security-Policy meta tag on index + 404 (404 now uses a
+  system font stack, no Google Fonts).
+- Form backend hardened: spreadsheet formula-injection guard,
+  CRLF stripping, amount cap, CacheService rate limits
+  (5/hr per email, 30/hr global), partial-failure reporting.
