@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ConsumerTissuePaper.com — Independent Guide and Domain for Acquisition">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#002856"/>
+      <stop offset="0.62" stop-color="#0057b7"/>
+      <stop offset="1" stop-color="#00a3e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="none" stroke="#bfe6f9" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="108" y="116" width="76" height="76" rx="16" fill="#ffffff"/>
+  <text x="146" y="168" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#002856" text-anchor="middle">CT</text>
+  <text x="212" y="150" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="4" fill="#bfe6f9">INDEPENDENT GUIDE</text>
+  <text x="212" y="184" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#ffffff">Domain available for acquisition</text>
+  <text x="108" y="300" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#ffffff">ConsumerTissuePaper.com</text>
+  <text x="108" y="378" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="600" fill="#e2eef9">Everyday paper. Better decisions.</text>
+  <text x="108" y="442" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#bfe6f9">Tissue guide · Factory directory · True-cost calculator</text>
+  <text x="108" y="516" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ffffff" fill-opacity="0.82">Independent project — not affiliated with, sponsored or endorsed by Sofidel.</text>
+</svg>
