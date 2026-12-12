@@ -26,7 +26,8 @@ Domain inquiries: domain@consumertissuepaper.com
 - `CNAME` contains the custom domain: `consumertissuepaper.com`.
 - `index.html` is self-contained — the five photographs are embedded as
   base64 data URIs, so there are no binary image files to upload.
-  The only asset file is `assets/og.svg` (social-share image, text SVG).
+  Social-share image is `assets/og.png` (1200×630 PNG, referenced by
+  og:image/twitter:image); `assets/og.svg` is kept as the source design.
 - `404.html` is the branded not-found page; `robots.txt` and
   `sitemap.xml` point at `https://consumertissuepaper.com/`.
 - To publish: push this folder's contents to the repository root (or a
@@ -37,7 +38,33 @@ Domain inquiries: domain@consumertissuepaper.com
   to GitHub Pages (`185.199.108.153`, `185.199.109.153`,
   `185.199.110.153`, `185.199.111.153`) and a `CNAME` record for `www`
   pointing to the owner's `*.github.io` host.
-- The inquiry form opens the visitor's email app (`mailto:`) — there is
-  no server, database, analytics or tracking on this site. The
-  `domain@consumertissuepaper.com` mailbox/forwarding must be configured
-  separately at the registrar/mail provider for inquiries to arrive.
+- The inquiry form opens the visitor's email app (`mailto:`) with a
+  pre-written inquiry to domain@consumertissuepaper.com, and offers a
+  "Copy inquiry text" fallback. There is no server, database,
+  analytics or tracking on this site. Inquiries forward to the owner
+  via ImprovMX (domain@ + catch-all).
+- Optional direct submission: `../form-backend/Code.gs` is a ready
+  Google Apps Script backend (Sheet log + email notification,
+  honeypot + time-trap). It is NOT deployed yet — owner steps are in
+  `../form-backend/SETUP.md`. Until the owner pastes the deployed
+  `/exec` URL into `FORM_ENDPOINT` in `index.html`, the mailto flow
+  above is the live behaviour.
+
+## v4.1 audit fixes (2026-12-11)
+
+- Meta/schema: en-US, trimmed title/description, og:site_name/locale,
+  og.png social image, referrer + max-image-preview, single JSON-LD
+  @graph (WebSite/WebPage/Organization/FAQPage; no Offer/price).
+- Accessibility/responsive: skip link, focus-visible outlines,
+  reduced-motion + print styles, safe-area chat, 44px touch targets,
+  darker link-blue text (#0077b6, sky kept decorative), mobile
+  single-column included/steps.
+- SEO/content: brand cards (12) and directory entries (29)
+  pre-rendered in HTML with search synonyms; JS filters the DOM.
+  Hero/section CTAs point to the acquisition form.
+- Form: split name/organisation, role + timeline selects, indicative
+  amount helper, per-field validation with inline errors, character
+  counter, honeypot + time-trap payload, copy-inquiry fallback,
+  privacy notice. Mailbox copy updated (forwarding is live).
+- Calculator validation/clamping and verdict fixes; chat suggested
+  prompts, Esc-to-close, acquisition links in answers.
