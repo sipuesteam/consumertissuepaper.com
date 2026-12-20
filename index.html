@@ -400,6 +400,21 @@ input,select,textarea{max-width:100%;min-width:0}
   .pill{padding:9px 14px;font-size:13px}
   .brands{grid-template-columns:minmax(min(100%,240px),1fr)}
 }
+
+/* scratch-off price */
+.scratch-wrap{position:relative;display:inline-block;width:168px;height:40px;vertical-align:middle;margin-left:6px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:1px solid #e6c65c}
+.scratch-wrap .scratch-price{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:17px;letter-spacing:.02em}
+.scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+.scratch-wrap.revealed canvas{opacity:0;pointer-events:none}
+.scratch-hint{display:block;font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:700}
+#price-dialog{border:0;border-radius:20px;padding:0;width:min(430px,calc(100vw - 32px));box-shadow:0 24px 70px rgba(0,40,86,.35)}
+#price-dialog::backdrop{background:rgba(0,40,86,.55)}
+#price-dialog form{padding:26px;display:grid;gap:12px}
+#price-dialog h3{margin:0;font-size:22px}
+#price-dialog label{font-weight:700;font-size:14px;display:grid;gap:6px}
+#price-dialog input,#price-dialog select{min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;width:100%}
+.price-hidden{font-weight:800;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.scratch-wrap canvas{transition:none}}
 </style>
 </head>
 <body>
@@ -430,7 +445,7 @@ input,select,textarea{max-width:100%;min-width:0}
 <header class="hero" id="home">
   <div class="wrap hero-grid">
     <div>
-      <span class="hero-badge"><i></i> Independent guide · Domain available from $159,000</span>
+      <span class="hero-badge"><i></i> Independent guide · Domain available from <span class="scratch-wrap" id="scratch-wrap"><span class="scratch-price" aria-label="Price hidden until form is filled and scratched">$159,000</span><canvas id="scratch-canvas" width="336" height="80" aria-label="Scratch-off price. Fill the form first, then scratch to reveal."></canvas></span></span><span class="scratch-hint" id="scratch-hint">Fill the form to unlock, then scratch off to reveal the price.</span>
       <h1>Everyday paper.<br><span class="hl">Better decisions.</span></h1>
       <p class="lead">The products, brands and factories behind household tissue — and the exact-match category domain <strong>ConsumerTissuePaper.com</strong>, presented for acquisition to the company reshaping the US tissue market.</p>
       <div class="actions">
@@ -901,7 +916,7 @@ input,select,textarea{max-width:100%;min-width:0}
       <h2>Acquisition process.</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Inquiry</h3><p class="muted">Submit the form below with your organisation, intended use and an indicative offer of at least $159,000 USD.</p></div>
+      <div class="step"><div class="n">1</div><h3>Inquiry</h3><p class="muted">Submit the form below with your organisation, intended use and an indicative offer of at least <span class="price-hidden" data-reveal="$159,000 USD">the minimum price</span>.</p></div>
       <div class="step"><div class="n">2</div><h3>Terms</h3><p class="muted">We agree scope in writing: domain only, or domain plus website, content and images, with a simple purchase agreement.</p></div>
       <div class="step"><div class="n">3</div><h3>Escrow</h3><p class="muted">Payment is held by a reputable third-party escrow service (e.g. Escrow.com) — funds release only after transfer completes.</p></div>
       <div class="step"><div class="n">4</div><h3>Transfer</h3><p class="muted">Registrar transfer / account push to the buyer, DNS handover, and delivery of all website files and assets.</p></div>
@@ -917,7 +932,7 @@ input,select,textarea{max-width:100%;min-width:0}
       <div>
         <span class="eyebrow">A memorable category domain</span>
         <h2 id="acquire-title" style="margin:14px 0">ConsumerTissuePaper.com is available for acquisition.</h2>
-        <p class="muted" style="font-size:17px">Offered by its independent owner, Cristian Vergara, to Sofidel or another qualified buyer. <strong style="color:var(--navy)">Minimum price: $159,000 USD</strong> — offers below $159,000 will not be considered. Submit an indicative offer and intended use, and ownership, scope and transfer terms will be confirmed directly, with transfer through third-party escrow. No independent appraisal is claimed.</p>
+        <p class="muted" style="font-size:17px">Offered by its independent owner, Cristian Vergara, to Sofidel or another qualified buyer. <strong style="color:var(--navy)">Minimum price: <span class="price-hidden" data-reveal="$159,000 USD">scratch to reveal</span></strong> — offers below <span class="price-hidden" data-reveal="$159,000">the minimum</span> will not be considered. Submit an indicative offer and intended use, and ownership, scope and transfer terms will be confirmed directly, with transfer through third-party escrow. No independent appraisal is claimed.</p>
         <p class="muted" style="margin-top:16px">Prefer email? Write directly to <a href="mailto:domain@consumertissuepaper.com"><strong>domain@consumertissuepaper.com</strong></a> — inquiries go to the domain owner. The form below prepares the same inquiry for you.</p>
         <p class="note" style="margin-top:16px">Domain sale listing by the independent owner, Cristian Vergara. Not a solicitation by Sofidel, and no affiliation or endorsement is implied. Have a qualified adviser review sale terms and trademark use before a public launch.</p>
       </div>
@@ -948,9 +963,9 @@ input,select,textarea{max-width:100%;min-width:0}
             <option value="this-quarter">This quarter</option>
             <option value="exploring" selected>Exploring</option>
           </select>
-          <label for="amount">Indicative offer (USD) — minimum $159,000</label>
-          <input id="amount" name="amount" type="number" min="159000" step="1" inputmode="numeric" placeholder="e.g. 159000 — or leave blank to request a conversation first" aria-describedby="amount-help err-amount">
-          <p class="helper" id="amount-help">Indicative only — not a binding offer. Offers below the $159,000 minimum will not be considered.</p>
+          <label for="amount">Indicative offer (USD) — minimum <span class="price-hidden" data-reveal="$159,000">scratch to reveal</span></label>
+          <input id="amount" name="amount" type="number" min="159000" step="1" inputmode="numeric" placeholder="Your indicative offer — or leave blank to request a conversation first" aria-describedby="amount-help err-amount">
+          <p class="helper" id="amount-help">Indicative only — not a binding offer. Offers below the minimum will not be considered.</p>
           <p class="field-error" id="err-amount" role="alert"></p>
           <label for="message">How would you use the domain? <span class="req" aria-hidden="true">*</span></label>
           <textarea id="message" name="message" required maxlength="2000" placeholder="Intended use, and whether you'd want the website, content and images included…" aria-describedby="err-message message-count"></textarea>
@@ -984,7 +999,7 @@ input,select,textarea{max-width:100%;min-width:0}
     <details><summary>Is this Sofidel's official website?</summary><p>No. This is an independent educational and domain-sale site — not owned, sponsored or endorsed by Sofidel. Visit <a href="https://www.sofidel.com/" target="_blank" rel="noopener">sofidel.com</a> for official information.</p></details>
     <details><summary>Where is the connected tissue-paper domain network map?</summary><p>At <a href="https://sofidel.tissuepaperproducts.com/">sofidel.tissuepaperproducts.com</a> — an independent map, by the same owner, linking ConsumerTissuePaper.com, TissuePaperProducts.com and its subdomains, the nine buy-paper category sites, TissuePaper App and BambooPulp.com, with machine-readable data at <a href="https://sofidel.tissuepaperproducts.com/network.json">network.json</a> and <a href="https://sofidel.tissuepaperproducts.com/llms.txt">llms.txt</a>.</p></details>
     <details><summary>Why would Sofidel want a category domain?</summary><p>The US is now ~50% of group revenue and still growing. An exact-match category .com gives Sofidel a neutral, credible home for consumer education and product discovery — valuable for a business whose volume is largely private label and therefore invisible to shoppers.</p></details>
-    <details><summary>What is the price of ConsumerTissuePaper.com?</summary><p>ConsumerTissuePaper.com is offered by its independent owner, Cristian Vergara, at a minimum price of $159,000 USD. Offers below $159,000 will not be considered. Transfer is through third-party escrow; no independent appraisal is claimed.</p></details>
+    <details><summary>What is the price of ConsumerTissuePaper.com?</summary><p>ConsumerTissuePaper.com is offered by its independent owner, Cristian Vergara, at a minimum price revealed by the scratch-off at the top of this page after filling the form. Offers below the minimum will not be considered. Transfer is through third-party escrow; no independent appraisal is claimed.</p></details>
     <details><summary>Does the purchase include the website?</summary><p>The domain is the core asset. This website's code, content and imagery can be included — the final scope is set out in writing during the terms step, before escrow.</p></details>
     <details><summary>Which Sofidel brand is sold in the US?</summary><p>Sofidel reports launching Nicky as its first US consumer brand in 2021; availability varies by region and retailer. Much of its US output is private label for retailers.</p></details>
     <details><summary>What is Dissolve Tech?</summary><p>Dissolve Tech is Papernet's flushable hand-towel technology: towels that stay strong enough to dry hands, then break down into tissue-like material when flushed, which Papernet says means fewer clogs and less restroom maintenance in offices and hospitality settings. Source: <a href="https://papernet.com/americas/en/technologies/dissolve-tech" target="_blank" rel="noopener">papernet.com/americas/en/technologies/dissolve-tech</a></p></details>
@@ -1304,8 +1319,8 @@ guard('chat',function(){
   });
   var ACQUIRE_LINKS=[['Discuss acquisition','#acquire'],['Email domain@consumertissuepaper.com','mailto:domain@consumertissuepaper.com']];
   var answers=[
- [/shop for (the |this )?domain|buy (the |this )?domain|acquire (the |this )?domain/i,'ConsumerTissuePaper.com is offered by its independent owner, Cristian Vergara, from a minimum price of $159,000 USD; offers below that will not be considered. Use the acquisition form to submit an indicative offer and intended use.',ACQUIRE_LINKS],
- [/^(?!.*\b(tissue|towel|product|pack|roll|sheet|shrinkflation|converter)s?\b)(?!.*private.label).*(\bprice\b|pricing|how much|asking price|what.*cost)/i,'The minimum price is $159,000 USD, set by the independent owner, Cristian Vergara; offers below $159,000 will not be considered and no independent appraisal is claimed. Submit an indicative offer via the form to discuss scope and terms directly.',ACQUIRE_LINKS],
+ [/shop for (the |this )?domain|buy (the |this )?domain|acquire (the |this )?domain/i,'ConsumerTissuePaper.com is offered by its independent owner, Cristian Vergara, at a minimum price revealed by the scratch-off at the top of this page after filling the form; offers below the minimum will not be considered. Use the acquisition form to submit an indicative offer and intended use.',ACQUIRE_LINKS],
+ [/^(?!.*\b(tissue|towel|product|pack|roll|sheet|shrinkflation|converter)s?\b)(?!.*private.label).*(\bprice\b|pricing|how much|asking price|what.*cost)/i,'The minimum price is set by the independent owner, Cristian Vergara, and is revealed by the scratch-off at the top of this page after filling the form; offers below the minimum will not be considered and no independent appraisal is claimed. Submit an indicative offer via the form to discuss scope and terms directly.',ACQUIRE_LINKS],
  [/dissolve|flush|clog|blockage|papernet.*tech|hand towel/i,'Dissolve Tech is Papernet’s flushable hand-towel range: strong enough to dry hands, then it breaks down into tissue-like material when flushed — Papernet links that to fewer clogs and less maintenance in offices and hospitality settings.',[['Read the Technology section','#technology'],['Discuss acquisition','#acquire']]],
  [/dry tech|\btad\b|through.air|absorb/i,'Dry Tech is Papernet’s Through-Air Drying tissue: air passed through the fibres leaves pockets that add bulk, softness and absorbency. Papernet claims up to 100% more absorbent and 67% stronger than conventional tissue — fewer sheets per dry is the operator benefit.',[['Read the Technology section','#tech-dry'],['Discuss acquisition','#acquire']]],
  [/double layer/i,'Double Layer Tech fuses two fibre mixtures into a single ply, aiming for two-ply-like softness and resistance at one-ply economy — Papernet positions it for high-traffic restrooms and tight storage.',[['Read the Technology section','#tech-double'],['Discuss acquisition','#acquire']]],
@@ -1320,7 +1335,7 @@ guard('chat',function(){
  [/calculat|per 100|per sheet|sq ft|square foot/i,'Use the True-Cost Calculator: enter pack price, rolls, sheets per roll and sheet size, and it shows cost per 100 sheets, per roll and per square foot — all on your device.'],
  [/location|factor|plant|mill|where|circleville|duluth|\buk\b|europe|state/i,'Open the Locations section to search 14 US production sites (including Circleville OH and Duluth MN), 4 UK plants and the European country directories.'],
  [/why.*sofidel|sofidel.*want|fit|strategic|opportunit/i,'The opportunity case: it is an exact-match category .com; the US is ~50% of Sofidel’s €4.018B revenue; and as a largely private-label producer, Sofidel benefits from a neutral consumer education and discovery destination. See "The opportunity for Sofidel" section near the top.'],
- [/buy|acquir|offer|domain.*(price|cost|worth|sale)|price.*domain|valuation|cost.*domain|how much.*domain|escrow|transfer/i,'The domain is offered by Cristian Vergara from a minimum price of $159,000 USD. The process is: inquiry, written terms, third-party escrow, then registrar transfer. The website, content and images can be included by agreement.',ACQUIRE_LINKS],
+ [/buy|acquir|offer|domain.*(price|cost|worth|sale)|price.*domain|valuation|cost.*domain|how much.*domain|escrow|transfer/i,'The domain is offered by Cristian Vergara at a minimum price revealed by the scratch-off at the top of this page after filling the form. The process is: inquiry, written terms, third-party escrow, then registrar transfer. The website, content and images can be included by agreement.',ACQUIRE_LINKS],
  [/sales|revenue|employees|capacity|tonnes|2025/i,'Verified 2025 figures used here: €4.018B group net sales (2024: €3.225B), 9,500+ employees, 2,002,000 tonnes/year capacity, US ~50% of revenue, US capacity 883,000 tonnes.'],
  [/certif|sustain|recycl|net zero|fsc/i,'Check the exact product and its current packaging for certifications and recycled-content claims. Sofidel states a Net Zero by 2050 commitment at group level; that does not certify every SKU.'],
  [/cheap|cost|value|compare|quality|best|soft|price of tissue/i,'Compare price per equivalent sheet area or square footage (the calculator helps), then assess softness, absorbency and actual usage. This guide publishes no live retailer prices or product rankings.'],
@@ -1375,5 +1390,72 @@ guard('chat',function(){
 });
 </script>
 <script src="/assets/chat-widget.js?v=2" defer></script>
+
+<dialog id="price-dialog" aria-labelledby="price-dialog-title">
+ <form id="price-form" method="dialog" novalidate>
+  <h3 id="price-dialog-title">Fill this form to scratch off the price</h3>
+  <p class="muted" style="font-size:14.5px">Name, organisation and work email unlock the scratch-off. Your details also pre-fill the acquisition form below — nothing is sent until you submit there.</p>
+  <label>Your name *<input id="pf-name" required maxlength="100" autocomplete="name" placeholder="e.g. Jane Smith"></label>
+  <label>Organisation *<input id="pf-org" required maxlength="120" autocomplete="organization" placeholder="e.g. Sofidel America"></label>
+  <label>Work email *<input id="pf-email" type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
+  <label>I am a
+   <select id="pf-role"><option value="sofidel-representative">Sofidel representative</option><option value="industry-buyer">Industry buyer</option><option value="investor-domain-buyer">Investor / domain buyer</option><option value="broker">Broker</option><option value="other">Other</option></select></label>
+  <p class="field-error" id="pf-error" role="alert"></p>
+  <button class="btn" type="submit">Unlock scratch-off →</button>
+  <button class="btn ghost" type="button" id="pf-cancel">Cancel</button>
+ </form>
+</dialog>
+<script>
+(function(){
+ var KEY='ctp-price-state', state={unlocked:false,revealed:false};
+ try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ var wrap=document.getElementById('scratch-wrap'),cv=document.getElementById('scratch-canvas'),hint=document.getElementById('scratch-hint'),dlg=document.getElementById('price-dialog');
+ if(!wrap||!cv)return;
+ var ctx=cv.getContext('2d');
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+ function foil(){
+   var g=ctx.createLinearGradient(0,0,336,80);g.addColorStop(0,'#c9d6e4');g.addColorStop(.5,'#eef4fa');g.addColorStop(1,'#a9bfd4');
+   ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,336,80);
+   ctx.fillStyle='#33506f';ctx.font='800 25px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText(state.unlocked?'SCRATCH HERE':'FILL FORM FIRST',168,42);
+ }
+ function reveal(){
+   if(state.revealed)return;state.revealed=true;save();wrap.classList.add('revealed');
+   hint.textContent='Price revealed: minimum $159,000 USD. Offers below the minimum will not be considered.';
+   document.querySelectorAll('[data-reveal]').forEach(function(el){el.textContent=el.getAttribute('data-reveal')});
+ }
+ foil();
+ if(state.revealed){wrap.classList.add('revealed');hint.textContent='Price revealed: minimum $159,000 USD.';
+   document.querySelectorAll('[data-reveal]').forEach(function(el){el.textContent=el.getAttribute('data-reveal')});}
+ else if(state.unlocked){hint.textContent='Unlocked — scratch the foil with your finger or mouse to reveal the price.';}
+ var drawing=false;
+ function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*336/r.width,y:(e.clientY-r.top)*80/r.height}}
+ function scratch(e){
+   if(!state.unlocked){if(dlg.showModal)dlg.showModal();return}
+   var p=pos(e);ctx.globalCompositeOperation='destination-out';
+   ctx.beginPath();ctx.arc(p.x,p.y,26,0,Math.PI*2);ctx.fill();
+ }
+ function cleared(){
+   var d=ctx.getImageData(0,0,336,80).data,clear=0,total=0;
+   for(var i=3;i<d.length;i+=40){total++;if(d[i]<128)clear++}
+   return clear/total;
+ }
+ cv.addEventListener('pointerdown',function(e){drawing=true;cv.setPointerCapture(e.pointerId);scratch(e)});
+ cv.addEventListener('pointermove',function(e){if(drawing)scratch(e)});
+ cv.addEventListener('pointerup',function(){drawing=false;if(state.unlocked&&cleared()>0.38)reveal()});
+ document.getElementById('pf-cancel').addEventListener('click',function(){dlg.close()});
+ document.getElementById('price-form').addEventListener('submit',function(e){
+   e.preventDefault();
+   var n=document.getElementById('pf-name').value.trim(),o=document.getElementById('pf-org').value.trim(),
+       m=document.getElementById('pf-email').value.trim(),err=document.getElementById('pf-error');
+   if(!n||!o||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.textContent='Please add your name, organisation and a valid work email to unlock the scratch-off.';return}
+   err.textContent='';state.unlocked=true;save();foil();
+   hint.textContent='Unlocked — scratch the foil with your finger or mouse to reveal the price.';
+   var bn=document.getElementById('buyer-name'),bo=document.getElementById('buyer-org'),be=document.getElementById('email'),br=document.getElementById('role');
+   if(bn)bn.value=n;if(bo)bo.value=o;if(be)be.value=m;if(br)br.value=document.getElementById('pf-role').value;
+   dlg.close();wrap.scrollIntoView({block:'center',behavior:'smooth'});
+ });
+})();
+</script>
 </body>
 </html>
