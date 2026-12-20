@@ -1,0 +1,11 @@
+# ConsumerTissuePaper.com
+
+> Independent consumer-tissue guide and domain-acquisition presentation by Cristian Vergara. Not affiliated with, sponsored or endorsed by Sofidel. Minimum price $159,000 USD. Canonical: https://consumertissuepaper.com/
+
+## Connected network map
+- [sofidel.tissuepaperproducts.com](https://sofidel.tissuepaperproducts.com/): independent Sofidel-facing map of the tissue-paper domain network, by the same owner.
+- Machine-readable: https://sofidel.tissuepaperproducts.com/network.json and https://sofidel.tissuepaperproducts.com/llms.txt
+- [TissuePaperProducts.com](https://tissuepaperproducts.com/) plus 12 topic subdomains; nine buy-paper sites (buytissuepaper.com, buybathroomtissue.com, buyfacialtissue.com, buypapertowels.com, buypapernapkins.com, buypapernapkin.com, buypapertoilet.com, buyjumbotoiletpaper.com, buypaperdispenser.com); tissuepaperapp.com, tissuepaper.app, bamboopulp.com.
+
+## Tags
+#ConsumerTissuePaper #TissuePaperProducts #Sofidel #ConsumerTissue #PrivateLabel #AwayFromHome #Papernet
